@@ -1,0 +1,31 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa fungsi keyword 'extends' dalam deklarasi class Java?
+2. Jelaskan perbedaan antara Method Overloading (yang ada di latihan sebelumnya) dengan Method Overriding (yang ada di latihan ini)!
+3. Apa kegunaan keyword 'super' di dalam constructor subclass (Manajer)?
+4. Jika variabel di class Karyawan diubah access modifier-nya menjadi 'private', apa yang akan terjadi pada class Manajer? Bagaimana solusinya?
+5. Mengapa kita perlu menggunakan Inheritance? Apa keuntungan utamanya dibandingkan membuat dua class yang terpisah sama sekali (misal class Karyawan dan class Manajer dibuat terpisah tanpa hubungan)?
+
+Jawaban:
+1. fungsi keyword 'extends' menerapkan konsep Pewarisan (Inheritance). extends menciptakan hubungan hierarkis. Dalam prinsip desain berorientasi objek (OOP), ini valid jika Subclass adalah jenis dari Superclass.
+    Secara sederhana, ketika menggunakan extends, lalu memberi tahu Java bahwa sebuah class baru (anak) didasarkan pada class yang sudah ada (induk). Class anak ini akan mewarisi sifat dan perilaku dari class induknya.
+
+2. Perbedaan paling mendasar ada pada LOKASI dan WAKTU terjadinya:
+    - Overloading terjadi di dalam satu class yang sama (Statik/Compile Time).
+    - Overriding terjadi antara Parent Class dan Child Class / Hubungan Warisan (Dinamis/Runtime).
+
+3. Kegunaan utama keyword super(...) adalah untuk memanggil constructor dari Superclass (Induk) agar inisialisasi objek berjalan dengan benar.
+    Secara spesifik, fungsi super di sini memastikan bahwa variabel-variabel yang diwarisi dari class induk diisi nilainya terlebih dahulu sebelum class anak melakukan inisialisasinya sendiri.
+
+4. Secara teknis, field private milik Superclass tetap diwariskan (ada di dalam memori objek Subclass), namun tersembunyi (hidden).
+    Class Manajer tidak lagi memiliki izin untuk melihat atau mengubah variabel tersebut secara langsung menggunakan operator titik (.) atau pemanggilan nama variabel.
+    Solusinya, yaitu:
+        1. Gunakan Getter dan Setter (Enkapsulasi)
+        2. Ubah menjadi protected
+
+5. Alasan mengapa perlu menggunakan Inheritance, dibandingkan dengan membuat dua class yang terpisah total:
+    1. Menghindari Duplikasi Kode (Code Reusability)
+    2. Kemudahan Pemeliharaan (Maintenance)
+    3. Mencerminkan Dunia Nyata ("Is-A" Relationship)
+    

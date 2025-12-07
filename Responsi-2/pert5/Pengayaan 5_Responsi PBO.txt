@@ -1,0 +1,30 @@
+﻿SOAL PENGAYAAN (Refleksi Polimorfisme)
+Jawablah pertanyaan berikut:
+1. Apa yang dimaksud dengan polimorfisme dalam OOP? Jelaskan bagaimana metode override bekerja.
+2. Mengapa array bertipe DefaultMesin dapat menyimpan objek MesinMotor dan MesinTraktor?
+3. Apa perbedaan override dan overload?
+4. Apa keuntungan menggunakan polimorfisme dalam sistem inventaris seperti contoh di atas?
+5. Bagaimana cara kerja dynamic dispatch pada Java saat memanggil method override?
+
+Jawaban
+1. polimorfisme adalah kemampuan sebuah objek untuk diperlakukan sebagai bentuk umum (parent class), namun tetap berperilaku sesuai bentuk aslinya (child class).
+    Override adalah "mesin" yang memungkinkan polimorfisme terjadi. Ketika sebuah subclass (anak) tidak puas dengan method yang dimiliki superclass (induk), subclass tersebut bisa membuat ulang method itu dengan nama, parameter, dan tipe kembalian yang persis sama. Inilah yang disebut Overriding (menimpa/mengganti).
+    Cara kerja secara teknis:
+        1. Membuat variabel dengan tipe Class Induk. DefaultMesin mesinSaya;
+        2. Mengisi variabel itu dengan objek Class Anak. mesinSaya = new MesinMotor();
+        3. Memanggil method. mesinSaya.tampilInfo();
+        4. Saat program berjalan (runtime), Java melihat: "Oke, tipe variabelnya memang DefaultMesin, TAPI objek aslinya di memori adalah MesinMotor. Jadi, saya akan jalankan tampilInfo() milik Motor, bukan milik Default."
+
+2. Karena adanya hubungan "IS-A" (Adalah) yang terbentuk akibat inheritance.
+    Saat menulis kode class MesinMotor extends DefaultMesin, secara hukum OOP Anda menyatakan bahwa: "MesinMotor ADALAH DefaultMesin" (MesinMotor IS A DefaultMesin). Meskipun MesinMotor lebih spesifik (punya tipe motor, suara beda), dia tetaplah sebuah DefaultMesin pada dasarnya.
+    Karena MesinMotor adalah DefaultMesin, maka dia berhak menempati tempat yang disediakan untuk DefaultMesin.
+
+3. Override adalah mengubah isi/perilaku method yang diwariskan dari class Induk di class Anak. Tujuannya agar class Anak punya perilaku spesifik yang beda dari orang tuanya (Polimorfisme).
+    Sedangkan, Overload nama method sama, tapi jumlah atau tipe parameter berbeda. Tujuannya kemudahan penggunaan (fleksibilitas). Kita tidak perlu bikin nama method ribet seperti makanNasi(), makanRoti(), cukup makan(Nasi) atau makan(Roti).
+
+4. Keuntungan menggunakan polimorfisme:
+    1. Satu Wadah untuk Semua (Heterogeneous Collection)
+    2. Kode "Main" Menjadi Bersih (Menghapus If-Else)
+    3. Mudah Dikembangkan (Scalability) - Open/Closed Principle
+
+5. Compiler Java hanya melihat "siapa wadahnya" (Reference Type), tapi JVM saat program berjalan melihat "siapa isinya" (Object Type).

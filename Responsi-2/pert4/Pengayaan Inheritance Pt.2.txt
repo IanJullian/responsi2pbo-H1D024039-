@@ -1,0 +1,27 @@
+[PERTANYAAN PENGAYAAN]
+
+1. Mengapa constructor di class Member wajib memanggil constructor Customer menggunakan super(...)?
+
+2. Apa tujuan memanggil super.tampilkanInfo() saat melakukan overriding method di subclass?
+
+3. Berikan contoh kondisi di mana pemanggilan super.method() sangat penting dalam pewarisan.
+
+4. Bagaimana keyword super membantu membedakan atribut yang memiliki nama sama antara parent dan child?
+
+5. Mengapa pendekatan inheritance lebih efisien dibanding menyalin ulang seluruh atribut dan method ke dalam class Member?
+
+Jawaban
+1. Karena Member adalah turunan dari Customer, maka bagian "Customer" di dalam objek tersebut harus "dihidupkan" atau diinisialisasi terlebih dahulu sebelum bagian "Member" bisa dibuat.
+2. Tujuan memanggil super.tampilkanInfo untuk "melengkapi" (extend) fungsionalitas, bukan "mengganti" (replace) sepenuhnya.
+    Ketika melakukan overriding tanpa memanggil super, membuang semua logika milik Parent. Tetapi dengan memanggil super.tampilkanInfo(), berkata: "Jalankan dulu standar prosedur milik Parent, baru setelah itu saya tambahkan fitur khusus milik saya."
+3. Contoh kondisi:
+    1. Inisialisasi Framework atau Lifecycle (Contoh: Android App / Game Engine)
+        Dalam framework besar (seperti Android Activity atau Unity Start()), method di Parent melakukan pekerjaan berat di belakang layar: menyiapkan window, menghubungkan ke sistem operasi, atau mereservasi memori. 
+        Jika super tidak dipanggil, Aplikasi akan menampilkan layar hitam (blank) atau langsung menutup paksa (force close) karena jendela aplikasi tidak pernah disiapkan oleh Parent.
+    2. Penumpukan Logika Kalkulasi (Chaining Calculation)
+        Skenario: Menghitung Gaji Manager.
+        - Logic Parent (Karyawan): Menghitung Gaji Pokok + Tunjangan Makan.
+        - Logic Child (Manager): Menambahkan Tunjangan Jabatan.
+        Jika super tidak dipanggil: Manager hanya akan menerima Tunjangan Jabatan saja. Gaji Pokoknya hilang karena logika di Parent diabaikan.
+4. Jika Anda memanggil nama variabel itu di dalam class Child, sistem akan mengambil variabel milik Child (yang terdekat). Keyword super berfungsi sebagai "kunci akses" untuk memaksa sistem mengambil variabel milik Parent yang tersembunyi tersebut.
+5. Pendekatan inheritance (pewarisan) jauh lebih efisien bukan hanya karena "lebih cepat ditulis" di awal, tetapi karena faktor pemeliharaan jangka panjang (maintainability) dan fleksibilitas arsitektur. Menyalin ulang (copy-paste) kode atribut dan method dari Customer ke Member adalah praktik buruk yang melanggar prinsip DRY (Don't Repeat Yourself). 

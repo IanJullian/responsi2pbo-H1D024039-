@@ -1,0 +1,27 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa itu abstract class dan Kenapa kita membutuhkan Abstarct class?
+2. Apa perbedaan utama antara abstract class dan class biasa dalam pemrograman berorientasi objek? 
+3. Mengapa subclass wajib mengimplementasikan semua abstract method dari parent class?
+4. Mengapa abstract method tidak boleh memiliki isi implementasi di dalam abstract class?
+5. Bagaimana abstract class dapat mendukung konsep polimorfisme, dan mengapa objek yang direferensikan melalui tipe abstract class tetap dapat menjalankan perilaku berbeda pada masing-masing subclass?
+
+Jawaban
+1. Abstract Class adalah kerangka dasar atau konsep yang belum lengkap. Ia adalah sebuah class yang tidak bisa dibuat menjadi objek secara langsung. 
+    Kenapa butuh abstract class?
+        1. Memaksakan Standar (Sebagai "Kontrak")
+        2. Mencegah Pembuatan Objek yang "Abstrak"
+        3. Menghindari Duplikasi Kode (DRY - Don't Repeat Yourself)
+
+2. Perbedaan utamanya terletak pada "Kelengkapan" dan "Tujuan Penggunaan". Abstract class memiliki Kelengkapan yang belum Lengkap. Masih berupa konsep/kerangka.
+    Sedangkan, class biasa Lengkap. Siap digunakan. Abstract class Sebagai blueprint/template untuk class lain (pewarisan). Class biasa Sebagai cetakan untuk membuat objek nyata.
+
+3. Mencegah Program "Bingung" (Undefined Behavior). Ketika sebuah class mewarisi (extends) sebuah Abstract Class, dia tidak hanya mewarisi harta (atribut/method biasa), tetapi juga mewarisi "utang" atau tanggung jawab.
+
+4. Karena itu akan menciptakan kontradiksi (pertentangan) dalam logika pemrograman. Secara bahasa, Implementasi (kode di dalam kurung kurawal { ... }) adalah sesuatu yang Konkret (Nyata/Jelas). Sedangkan kata kunci Abstract berarti "Hanya berupa ide/konsep" (Tidak Nyata).
+
+5. Abstract class mendukung polimorfisme dengan bertindak sebagai "Kontrak Universal" atau "Wajah Umum".
+    Dalam kasus, KendaraanGalaksi mendefinisikan sebuah method jelajah(). Walaupun method itu kosong (abstrak), keberadaannya menjamin bahwa semua turunannya pasti punya method jelajah().
+    Mengapa objek yang direferensikan tipe Abstract Class tetap menjalankan perilaku subclass?
+    karena mekanisme yang disebut Dynamic Method Dispatch (atau Runtime Polymorphism).

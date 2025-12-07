@@ -1,0 +1,106 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Jelaskan perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek.
+Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas? Apa keuntungannya?
+Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat? Berikan contoh.
+Bagaimana cara mendefinisikan konstanta dalam bahasa Java?
+
+Jawaban
+Perbedaan antara fungsi (function) dan prosedur (procedure) dalam pemrograman berorientasi objek, yaitu:
+1. Dalam return Value (output)
+    Fungsi (Function) Selalu mengembalikan nilai (return value) setelah proses selesai. Hasil dari fungsi dapat disimpan dalam variabel atau digunakan langsung dalam perhitungan lain.
+    Sedangkan, Prosedur (Procedure) Menjalankan serangkaian perintah tanpa mengembalikan nilai. Biasanya digunakan untuk mengubah state (keadaan) dari sebuah objek atau menampilkan sesuatu ke layar. Dalam bahasa seperti Java atau C++, ini ditandai dengan kata kunci void.
+2. Tujuan Utama
+    Fungsi (function) melakukan perhitungan atau pengolahan data untuk mendapatkan hasil.
+    Sedangkan, Prosedur (Procedure) melakukan aksi, mengubah properti objek, atau menampilkan output.
+3. Cara memanggil
+     Fungsi (function) dapat dimasukkan ke dalam variabel atau ekspresi matematika.
+     Sedangkan, prosedur (procedure) dipanggil sebagai instruksi baris perintah yang berdiri sendiri.
+
+Konstanta adalah variabel yang nilainya ditetapkan sekali dan tidak dapat diubah lagi selama program berjalan.
+Mengapa penting menggunakan konstanta (final variables) dalam suatu kelas?
+    1. Menghilangkan Ambiguitas (Ketidakjelasan)
+        Angka yang berdiri sendiri (seperti 3.14 atau 86400) tidak memiliki makna yang jelas bagi orang lain yang membaca kode. Kita menggunakan konstanta untuk memberi "label" pada angka tersebut.
+    2. Mencegah Perubahan yang Tidak Disengaja
+        Dalam logika bisnis, ada nilai yang mutlak tidak boleh berubah (misalnya: nilai gravitasi bumi atau format tanggal). Variabel biasa berisiko tertimpa nilai baru (terubah) secara tidak sengaja oleh baris kode lain.
+    3. Kebutuhan Sentralisasi Data
+        Sering kali sebuah nilai dipakai berulang-ulang di ratusan tempat (misalnya: URL database atau batas waktu login). Mengubahnya satu per satu adalah pekerjaan yang tidak efisien.
+Lalu, keuntungannya apa sih?
+    1. Keterbacaan Kode (Readability)
+        Kode menjadi seperti bahasa manusia. Membaca hitung(PI * r * r) jauh lebih cepat dipahami daripada hitung(3.14159 * r * r). Kode menjadi terdokumentasi dengan sendirinya (self-documenting).
+    2. Kemudahan Perawatan (Maintainability)
+        Menerapkan prinsip "Single Source of Truth" (Satu Sumber Kebenaran). Jika nilai perlu diubah (misalnya pajak naik dari 10% ke 11%), hanya perlu mengubah satu baris kode di deklarasi konstanta, dan seluruh aplikasi otomatis terupdate.
+    3. Keamanan Kompilasi (Compile-time Safety)
+        Ini adalah jaring pengaman. Jika programmer mencoba mengubah nilai konstanta, compiler akan langsung memberikan pesan Error sebelum program dijalankan. Ini mencegah bug yang sulit dilacak.
+    4. Optimasi Memori
+        Pada bahasa tertentu (seperti Java dengan static final), penggunaan konstanta menghemat memori karena nilai tersebut hanya disimpan satu kali di memori, tidak peduli berapa banyak objek yang dibuat.
+
+Apa yang terjadi jika kita mencoba mengubah nilai suatu konstanta setelah objek dibuat?
+1. Compile-time Error (Kesalahan Kompilasi)
+    Pada bahasa seperti Java atau C++, kode bahkan tidak bisa dijalankan. Compiler akan mendeteksi pelanggaran ini saat mencoba membuat program dan langsung menghentikan prosesnya.
+2. Runtime Error (Kesalahan Waktu Jalan)
+    Pada bahasa seperti JavaScript, program mungkin berjalan, tetapi akan crash (berhenti mendadak) tepat di baris kode saat mencoba mengubah nilai tersebut.
+
+Contoh:
+1. Dalam Java (Compile-time Error)
+    public class Mahasiswa {
+    // Deklarasi konstanta (final)
+    public final String NIM; 
+
+    // Constructor: Nilai diisi saat objek dibuat
+    public Mahasiswa(String nimMasuk) {
+        this.NIM = nimMasuk; 
+    }
+
+    public void gantiNIM(String nimBaru) {
+        // PERCOBAAN ILEGAL: Mengubah nilai final
+        this.NIM = nimBaru; 
+    }
+}
+
+    Ini akan menghasilkan Cannot assign a value to final variable 'NIM'
+
+2. Dalam JavaScript (Runtime Error)
+    const HARGA_FIX = 50000;
+    console.log("Harga awal: " + HARGA_FIX);
+    // PERCOBAAN ILEGAL
+    HARGA_FIX = 60000; 
+
+    console.log("Baris ini tidak akan pernah tercetak");
+
+     Ini akan menghasilkan Uncaught TypeError: Assignment to constant variable.
+
+Cara mendefinisikan konstanta dalam bahasa Java adalah dengan menggunakan kata kunci final. 
+Namun, dalam praktik standar industri, konstanta biasanya didefinisikan dengan kombinasi static dan final agar hemat memori dan bisa diakses dari mana saja.
+
+Format Konstanta Global:
+public static final TipeData NAMA_KONSTANTA = nilai;
+
+Contoh:
+public class PengaturanAplikasi {
+
+    // 1. Konstanta Global (Paling umum)
+    // Bisa diakses langsung dengan: PengaturanAplikasi.VERSI_APP
+    public static final double VERSI_APP = 1.5;
+    public static final String NAMA_DATABASE = "db_sekolah";
+    public static final int MAX_TIMEOUT_DETIK = 60;
+
+    // 2. Konstanta Instance (Jarang, tapi berguna)
+    // Nilai ditetapkan di Constructor, lalu tidak bisa berubah lagi.
+    // Berguna untuk ID unik per objek (misal: Nomor KTP).
+    private final String idUnik;
+
+    public PengaturanAplikasi(String id) {
+        this.idUnik = id; // Hanya bisa diisi sekali di sini
+    }
+
+    public void tampilkanInfo() {
+        // 3. Konstanta Lokal (Di dalam method)
+        // Hanya berlaku di dalam kurung kurawal method ini
+        final double PAJAK_LOKAL = 0.11;
+        
+        System.out.println("Versi: " + VERSI_APP);
+        // PAJAK_LOKAL = 0.12; // ERROR: Tidak bisa diubah
+    }
+}

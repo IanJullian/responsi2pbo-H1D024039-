@@ -1,0 +1,71 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+1. Apa perbedaan antara interface dengan class biasa?
+2. Mengapa interface tidak memiliki implementasi method di dalamnya?
+3. Apa tujuan penggunaan keyword "implements" pada sebuah class?
+4. Apakah sebuah class dapat mengimplementasikan lebih dari satu interface? Jelaskan dan berikan contoh sederhana.
+5. Jika sebuah class mengimplementasikan interface, apa yang terjadi jika class tersebut tidak mengimplementasikan semua method dari interface tersebut?
+
+Jawaban
+1. Class Biasa mendefinisikan apa sebuah objek dan bagaimana ia melakukannya (memiliki data dan implementasi), sedangkan Interface mendefinisikan kontrak tentang apa yang harus dilakukan oleh sebuah objek, tanpa memberikan detail bagaimana implementasinya.
+2. Karena tujuan utamanya adalah untuk mendefinisikan sebuah kontrak atau spesifikasi bagi kelas-kelas yang akan menggunakannya.
+3. Untuk menunjukkan bahwa class tersebut mengikatkan diri pada kontrak yang didefinisikan oleh satu atau lebih interface.
+4. Ya, sebuah class dapat mengimplementasikan lebih dari satu interface. karena memungkinkan sebuah class untuk mewarisi perilaku dari berbagai sumber tanpa menghadapi masalah warisan ganda (multiple inheritance) yang dialami oleh class biasa.
+    Contoh sederhana, Misalnya, ingin membuat class DokumenDigital yang memiliki kemampuan untuk dicetak dan juga disimpan ke dalam database.
+    1. definisikan dua interface terpisah, masing-masing merepresentasikan satu kemampuan:
+        // Interface 1: Menentukan kemampuan untuk dicetak
+public interface Cetak {
+    void cetakDokumen();
+}
+
+// Interface 2: Menentukan kemampuan untuk menyimpan data
+public interface SimpanData {
+    void simpanKeDatabase();
+}
+    2. Class DokumenDigital mengimplementasikan kedua interface tersebut menggunakan keyword implements dan memisahkannya dengan koma.
+        public class DokumenDigital implements Cetak, SimpanData {
+
+    private String namaFile;
+
+    public DokumenDigital(String namaFile) {
+        this.namaFile = namaFile;
+    }
+
+    // Implementasi method dari Interface Cetak
+    @Override
+    public void cetakDokumen() {
+        System.out.println("Mencetak dokumen: " + namaFile);
+    }
+
+    // Implementasi method dari Interface SimpanData
+    @Override
+    public void simpanKeDatabase() {
+        System.out.println("Menyimpan " + namaFile + " ke dalam database...");
+    }
+
+    // Method lain milik class ini
+    public void tampilkanMetadata() {
+        System.out.println("Nama File: " + namaFile);
+    }
+}
+
+    3. Objek DokumenDigital sekarang memiliki semua kemampuan dari kedua interface tersebut.
+        public class TestMultiInterface {
+    public static void main(String[] args) {
+        DokumenDigital proposal = new DokumenDigital("Proposal_Proyek.pdf");
+
+        // Objek dapat digunakan sebagai tipe class-nya sendiri
+        proposal.tampilkanMetadata();
+
+        // Objek dapat digunakan sebagai tipe Interface Cetak
+        Cetak cetakKontrak = proposal;
+        cetakKontrak.cetakDokumen(); // Output: Mencetak dokumen: Proposal_Proyek.pdf
+
+        // Objek dapat digunakan sebagai tipe Interface SimpanData
+        SimpanData simpanKontrak = proposal;
+        simpanKontrak.simpanKeDatabase(); // Output: Menyimpan Proposal_Proyek.pdf ke dalam database...
+    }
+}
+
+5. Akan terjadi kesalahan kompilasi (compile-time error). Secara default, ketika menggunakan keyword implements, class tersebut wajib menyediakan body atau implementasi konkret untuk semua method abstrak yang dideklarasikan dalam interface.

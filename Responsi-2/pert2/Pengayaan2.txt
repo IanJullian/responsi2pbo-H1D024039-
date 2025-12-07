@@ -1,0 +1,35 @@
+Pertanyaan Refleksi
+Setelah menyelesaikan kode, jawab pertanyaan berikut:
+
+Apa yang dimaksud dengan constructor overloading dalam pemrograman berorientasi objek?
+Bagaimana cara Java membedakan constructor yang memiliki nama sama namun parameter berbeda?
+Apa perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabel = nilai) dengan menggunakan method setter?
+Jelaskan konsep encapsulation dan bagaimana method dapat membantu melindungi data dalam sebuah class!
+Mengapa constructor tidak memiliki return type, bahkan tidak menggunakan kata kunci void?
+
+Jawaban
+Constructor Overloading (pembebanan berlebih pada konstruktor) adalah sebuah teknik dalam Pemrograman Berorientasi Objek (OOP) di mana sebuah class memiliki lebih dari satu constructor, namun dengan daftar parameter yang berbeda.
+
+Cara Java membedakan constructor yang memiliki nama sama namun parameter berbeda adalah melalui sebuah mekanisme yang disebut Method Signature (Tanda Tangan Method).
+Meskipun namanya sama, bagi Java, setiap constructor memiliki "identitas" yang unik berdasarkan daftar parameternya. Proses ini terjadi pada saat Compile Time (saat kode dikompilasi), bukan saat aplikasi berjalan.
+3 elemen utama yang dilihat Java untuk membedakan satu constructor dengan yang lain, yaitu:
+    1. Jumlah parameter
+    2. Tipe Data parameter
+    3. Urutan Tipe Data
+
+Perbedaan antara mengakses variabel secara langsung (misalnya: objek.variabel = nilai) dengan menggunakan method Setter, yaitu terletak pada Kontrol dan Keamanan data.
+Analogi sederhana: Rumah.
+Akses Langsung (objek.pintu = terbuka): Ini seperti membiarkan pintu rumah terbuka lebar. Siapapun bisa masuk, menaruh sampah di ruang tamu, atau mengambil barang tanpa izin.  tidak bisa menyaring siapa yang masuk.
+Menggunakan Setter (objek.bukaPintu(tamu)): Ini seperti memiliki satpam atau resepsionis di depan pintu. Sebelum masuk, tamu diperiksa dulu. Jika tamu itu pencuri (data tidak valid), satpam akan menolaknya.
+
+Encapsulation adalah mekanisme membungkus variabel (data) dan method (fungsi) menjadi satu kesatuan, serta menyembunyikan detail implementasi dari dunia luar.
+Ketika variabel dikunci (private), satu-satunya cara untuk mengubah atau mengambil nilainya adalah melalui Method. 
+    A. Melakukan Validasi (Penyaringan)
+        Method bertindak sebagai "Satpam". Sebelum data dimasukkan ke dalam variabel private, method akan mengecek apakah data tersebut valid atau berbahaya.
+        Tanpa Method: akun.saldo = -1000000; (Saldo jadi negatif, sistem kacau).
+        Dengan Method: Method tarikTunai() akan mengecek: "Apakah jumlah penarikan > 0?" dan "Apakah saldo cukup?". Jika tidak, transaksi ditolak.
+    B. Kontrol Akses (Read-Only atau Write-Only)
+    C. Menyembunyikan Proses Rumit (Abstraksi)
+        Method melindungi integritas data dengan menyembunyikan rumus rumit. Pengguna hanya perlu memanggil method, dan method yang akan mengurus perubahan data internal yang kompleks agar tidak terjadi kesalahan hitung.
+
+Alasan constructor tidak memiliki return type, karena ia tidak dipanggil seperti method biasa. Tugas mengembalikan "alamat memori" objek tersebut sebenarnya ditangani oleh kata kunci new, bukan oleh constructor itu sendiri.
